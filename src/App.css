@@ -1,0 +1,208 @@
+.contenedor {
+  background: #ffffff;
+  width: 100%;
+  max-width: 900px; 
+  padding: 3rem;
+  border-radius: 30px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 600px) {
+  .contenedor {
+    padding: 2rem 1.5rem;
+    border-radius: 20px;
+  }
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.header h1 {
+  font-size: 2.2rem;
+  color: #0b2545;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.estado {
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 20px;
+  display: inline-block;
+}
+
+.estado.online { background: #e8f5e9; color: #2e7d32; }
+.estado.offline { background: #ffebee; color: #c62828; }
+
+.lista-notas {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.nota-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f8f9fa;
+  padding: 15px 20px;
+  border-radius: 15px;
+  border-left: 5px solid #3a6b8c;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  animation: aparecer 0.3s ease;
+}
+
+.nota-item span {
+  font-size: 1rem;
+  word-break: break-word;
+  color: #333;
+  flex: 1;
+  margin-right: 10px;
+}
+
+.btn-borrar {
+  background: #ffebee; 
+  color: #c62828;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: inherit;
+  transition: all 0.2s ease;
+}
+
+.btn-borrar:hover { 
+  background: #c62828;
+  color: white;
+  transform: scale(1.05);
+}
+
+.btn-editar {
+  background: #e3f2fd;
+  color: #1565c0;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: inherit;
+  transition: all 0.2s ease;
+}
+
+.btn-editar:hover { 
+  background: #1565c0;
+  color: white;
+  transform: scale(1.05);
+}
+
+.vacio {
+  text-align: center;
+  color: #999;
+  font-size: 0.95rem;
+  margin-top: 10px;
+  margin-bottom: 20px;
+  font-style: italic;
+}
+
+.btn-agregar-principal {
+  background: #0b2545;
+  color: white;
+  border: none;
+  padding: 16px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 1.1rem;
+  cursor: pointer;
+  width: 100%;
+  box-shadow: 0 5px 15px rgba(11, 37, 69, 0.3);
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+.btn-agregar-principal:hover {
+  background: #13315c;
+  transform: translateY(-2px);
+}
+
+.modal-fondo {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(5px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+
+.modal-caja {
+  background: white;
+  padding: 2rem;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  animation: aparecer 0.3s ease;
+}
+
+.modal-caja h2 {
+  color: #0b2545;
+  margin-bottom: 15px;
+  font-size: 1.3rem;
+}
+
+.modal-caja textarea {
+  width: 100%;
+  height: 120px;
+  padding: 15px;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-family: inherit;
+  resize: none;
+  outline: none;
+  margin-bottom: 15px;
+  background: #fafafa;
+}
+
+.modal-caja textarea:focus {
+  border-color: #0b2545;
+  background: white;
+}
+
+.modal-botones {
+  display: flex;
+  gap: 10px;
+}
+
+.modal-botones button {
+  flex: 1;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s;
+}
+
+.btn-cancelar { background: #eee; color: #555; }
+.btn-cancelar:hover { background: #ddd; }
+.btn-guardar { background: #0b2545; color: white; }
+.btn-guardar:hover { background: #13315c; }
+
+@keyframes aparecer {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
